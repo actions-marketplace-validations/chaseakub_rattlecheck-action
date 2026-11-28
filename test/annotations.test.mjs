@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, realpathSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { fileAnnotation } from '../run.mjs';
+import { fileAnnotation } from '../annotation.mjs';
 
 test('maps project-relative migration lines into the checkout and encodes runner delimiters', t => {
   const workspace = realpathSync(mkdtempSync(path.join(tmpdir(), 'rattlecheck-annotation-')));

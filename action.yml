@@ -5,10 +5,29 @@ branding:
   icon: shield
   color: red
 inputs:
+  migrations-path:
+    description: Directory of ordered SQL files relative to working-directory.
+    default: 'supabase/migrations'
+  fail-on:
+    description: Minimum severity that fails the scan (high, medium, low, or none).
+    default: 'high'
+  comment-on-pr:
+    description: Post or update a single summary on pull_request events.
+    default: 'true'
+  github-token:
+    description: GitHub token for updating the PR comment.
+    default: ${{ github.token }}
   working-directory:
     description: Project folder relative to the checkout containing the Supabase migrations.
     required: false
     default: '.'
+outputs:
+  total-findings:
+    description: Number of findings in the scanned migrations.
+  high-count:
+    description: Number of high-severity findings, including critical scanner findings.
+  passed:
+    description: Whether the scan completed and passed the configured severity threshold.
 runs:
-  using: node24
-  main: run.mjs
+  using: 'node20'
+  main: dist/index.js
